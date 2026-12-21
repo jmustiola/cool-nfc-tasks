@@ -1,0 +1,25 @@
+{
+  "name": "habit-log",
+  "version": "0.1.0",
+  "description": "Registra en Google Sheets un hábito asociado a una etiqueta NFC.",
+  "executors": ["macrodroid"],
+  "minTagBytes": 144,
+  "recommendedTags": ["NTAG213", "NTAG215"],
+  "ndef": {
+    "tnf": 1,
+    "type": "T",
+    "example": "habit-agua"
+  },
+  "dependencies": ["android", "macrodroid", "google-sheets", "google-apps-script"],
+  "security": {
+    "riskLevel": "medium",
+    "writesTag": false,
+    "requiresConfirmation": false,
+    "networkAccess": "internet",
+    "externalEndpoints": [
+      "script.google.com",
+      "script.googleusercontent.com"
+    ],
+    "permissions": ["nfc", "internet", "notifications"]
+  }
+}
