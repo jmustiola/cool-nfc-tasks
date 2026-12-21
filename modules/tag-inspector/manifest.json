@@ -1,0 +1,22 @@
+{
+  "name": "tag-inspector",
+  "version": "0.1.0",
+  "description": "Lee e inspecciona de forma segura los metadatos y el registro NDEF básico de cualquier tag NFC mediante termux-nfc.",
+  "executors": ["termux"],
+  "minTagBytes": 48,
+  "recommendedTags": ["NTAG213", "NTAG215", "NTAG216"],
+  "ndef": {
+    "tnf": 1,
+    "type": "U",
+    "example": "https://example.org"
+  },
+  "dependencies": ["termux-api", "python3"],
+  "security": {
+    "riskLevel": "low",
+    "writesTag": false,
+    "requiresConfirmation": false,
+    "networkAccess": "none",
+    "externalEndpoints": [],
+    "permissions": ["termux-api"]
+  }
+}

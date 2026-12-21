@@ -1,0 +1,22 @@
+{
+  "name": "module-name",
+  "version": "0.1.0",
+  "description": "Descripción breve de la tarea que ejecuta este módulo al detectar un tag NFC.",
+  "executors": ["termux"],
+  "minTagBytes": 144,
+  "recommendedTags": ["NTAG213", "NTAG215"],
+  "ndef": {
+    "tnf": 1,
+    "type": "U",
+    "example": "https://ejemplo.dev/accion"
+  },
+  "dependencies": ["termux-api", "python3"],
+  "security": {
+    "riskLevel": "low",
+    "writesTag": false,
+    "requiresConfirmation": false,
+    "networkAccess": "none",
+    "externalEndpoints": [],
+    "permissions": ["termux-api"]
+  }
+}

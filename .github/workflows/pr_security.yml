@@ -1,0 +1,90 @@
+name: PR Security & Module Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "modules/**"
+      - "scripts/**"
+      - "SECURITY.md"
+      - ".github/workflows/pr-security.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-security-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  module-contracts:
+    name: Module contracts & ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Validate module contracts and generic security rules
+        run: python3 scripts/validate_modules.py
+
+      - name: Run ShellCheck on module and repo scripts (errors)
+        run: |
+          command -v shellcheck >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y shellcheck)
+          targets=()
+          [ -d modules ] && targets+=(modules)
+          [ -d scripts ] && targets+=(scripts)
+          if [ "${#targets[@]}" -gt 0 ]; then
+            find "${targets[@]}" -type f \( -name "*.sh" -o -name "*.bash" \) -print0 \
+              | xargs -0 -r shellcheck -S error
+          fi
+
+  secret-scan:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout repository (full history for PR diff)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Run gitleaks
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  python-sast-advisory:
+    name: Python SAST advisory (Bandit)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check for Python modules
+        id: pycheck
+        run: |
+          if [ -d modules ] && find modules -type f -name "*.py" -print -quit | grep -q .; then
+            echo "has_py=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_py=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Python
+        if: steps.pycheck.outputs.has_py == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Run Bandit (advisory, medium+ severity)
+        if: steps.pycheck.outputs.has_py == 'true'
+        run: |
+          python3 -m pip install --quiet bandit
+          bandit -q -r modules -ll --exit-zero

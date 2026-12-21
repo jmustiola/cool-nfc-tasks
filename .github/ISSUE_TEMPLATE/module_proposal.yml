@@ -1,0 +1,87 @@
+name: "Proponer un módulo nuevo"
+description: "Plantea una nueva tarea automatizada con NFC antes de abrir el PR."
+title: "[Módulo]: "
+labels: ["new-module"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Esta plantilla ayuda a alinear el formato NDEF, el ejecutor y los riesgos básicos antes de implementar un módulo.
+
+  - type: input
+    id: module_name
+    attributes:
+      label: "Nombre propuesto (kebab-case)"
+      placeholder: "obsidian-book-notes"
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: "Qué hace y qué problema resuelve"
+      description: "Describe la acción que se dispara al acercar el tag."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: executors
+    attributes:
+      label: "Ejecutores objetivo"
+      multiple: true
+      options:
+        - "termux (termux-nfc / Termux:Tasker)"
+        - "http / webhook"
+        - "linux-usb (nfcpy)"
+        - "App puente Android (Tasker / MacroDroid / HTTP Shortcuts)"
+        - "Otro"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: min_tag
+    attributes:
+      label: "Tamaño mínimo estimado del tag"
+      options:
+        - "NTAG213 (>= 144 bytes)"
+        - "NTAG215 (>= 492 bytes)"
+        - "NTAG216 (>= 888 bytes)"
+        - "Otro / Tag específico"
+        - "Por definir"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: risk_level
+    attributes:
+      label: "Nivel de riesgo estimado (según SECURITY.md)"
+      options:
+        - "low (lectura local, logs, notificaciones, enlaces simples)"
+        - "medium (escritura local, webhooks internos, escritura NDEF reversible)"
+        - "high (cambios de sistema/red, permisos elevados, PWD/bloqueo)"
+        - "Por definir"
+    validations:
+      required: true
+
+  - type: textarea
+    id: ndef_sketch
+    attributes:
+      label: "Borrador del formato NDEF (opcional)"
+      description: "Qué TNF, tipo y estructura de URI/payload tendría que grabarse en el tag."
+      placeholder: "TNF=4 (external), type=dev.nfcmods:ejemplo, payload=accion=status"
+
+  - type: textarea
+    id: security_notes
+    attributes:
+      label: "Notas de seguridad y dependencias (opcional)"
+      description: "Indica si usa red, requiere permisos, escribe en el tag o necesita dependencias específicas."
+
+  - type: checkboxes
+    id: participation
+    attributes:
+      label: "Participación"
+      options:
+        - label: "La idea respeta los mínimos de SECURITY.md (sin secretos en el tag, sin UID como autenticación, sin bloqueos permanentes por defecto)."
+          required: true
+        - label: "Me gustaría enviar el PR para implementarlo (opcional)."
+          required: false

@@ -1,0 +1,39 @@
+name: "Propuesta de mejora o política"
+description: "Sugiere cambios en módulos existentes, ejecutores, documentación, CI o SECURITY.md."
+title: "[Mejora]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Área"
+      options:
+        - "Mejora de módulo existente"
+        - "Nuevo ejecutor o estándar NDEF"
+        - "Política de seguridad"
+        - "Documentación / plantillas / CI"
+        - "Otro"
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: "Contexto y motivo"
+      description: "¿Qué limitación, ambigüedad o mejora detectaste?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Cambio propuesto"
+      description: "Explica cómo debería funcionar o redactarse."
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Impacto en seguridad o compatibilidad (opcional)"
+      description: "Indica si afecta módulos ya existentes, permisos o requisitos de revisión."

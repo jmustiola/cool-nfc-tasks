@@ -1,0 +1,85 @@
+name: "Reportar un bug"
+description: "Informa un fallo en un módulo, script, ejecutor o plantilla."
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No uses este formulario para **vulnerabilidades de seguridad**; repórtalas en privado desde la pestaña *Security*.
+        Evita pegar tokens, contraseñas o datos personales en los logs.
+
+  - type: input
+    id: component
+    attributes:
+      label: "Módulo o archivo afectado"
+      description: "Nombre de la carpeta del módulo o ruta del archivo."
+      placeholder: "modules/network-quick-check"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: executor
+    attributes:
+      label: "Ejecutor o entorno"
+      options:
+        - "termux (termux-nfc / Termux:Tasker)"
+        - "http / webhook"
+        - "linux-usb (nfcpy)"
+        - "App puente Android (Tasker / MacroDroid / HTTP Shortcuts)"
+        - "Documentación / CI / Plantillas"
+        - "Otro"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: "Entorno y hardware"
+      description: "Tipo de tag, sistema operativo, versión de Android/Linux o herramientas relevantes."
+      placeholder: "NTAG215 (492 B) · Android 15 · termux-api 0.50 · Python 3.12"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Descripción del problema"
+      description: "Explica qué esperabas que ocurriera y qué pasó realmente."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Pasos para reproducir"
+      placeholder: |
+        1. Grabar el registro NDEF...
+        2. Ejecutar el módulo con...
+        3. Acercar el tag y observar...
+    validations:
+      required: true
+
+  - type: input
+    id: ndef_format
+    attributes:
+      label: "Formato NDEF involucrado (opcional)"
+      description: "Indica TNF, tipo y un ejemplo saneado (sin datos privados)."
+      placeholder: "TNF=1, type=U, URI=https://ejemplo.dev"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Salida de consola o logs (opcional)"
+      description: "Pega aquí el JSON, traceback o error exacto (sin secretos)."
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Confirmación"
+      options:
+        - label: "Confirmo que este reporte no expone una vulnerabilidad de seguridad explotable."
+          required: true
+        - label: "Eliminé cualquier token, clave o dato sensible de los logs y ejemplos."
+          required: true
