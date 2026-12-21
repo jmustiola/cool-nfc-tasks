@@ -37,8 +37,10 @@ Este módulo no requiere un formato exclusivo: funciona con cualquier tag que ya
 Con `termux-nfc`:
 
 ```bash
-termux-nfc -w -t "[https://example.org](https://example.org)"
+termux-nfc -w -t "https://example.org"
 ```
+
+También se recomienda escribir etiquetas con herramientas para Android, como **NFC Tools**.
 
 ## Cómo ejecutarlo
 
