@@ -1,14 +1,15 @@
-# nfc-modules
+# cool-nfc-tasks
 
-📦 NFC modules es un conjunto de utilidades modularizadas para automatizar tareas y ejecutar procesos desde el contacto NFC.
+⚡ Colección de módulos y automatizaciones listas para disparar tareas y flujos de trabajo con un toque NFC.
 
 Cada módulo vive aislado con su código, su `manifest.json` y un `README.md` que indica qué registro NDEF grabar en el tag, cómo dispararlo y qué consideraciones de seguridad aplican.
 
 ## Módulos
 
-| Módulo | Descripción | Ejecutor | Riesgo |
-| :--- | :--- | :--- | :--- |
-| [`tag-inspector`](./modules/tag-inspector/) | Inspecciona en solo lectura metadatos y registro NDEF vía `termux-nfc` (o `--stdin`). | `termux` | `low` |
+| Módulo                                      | Descripción                                                                           | Ejecutor       | Riesgo   |
+| :------------------------------------------ | :------------------------------------------------------------------------------------ | :------------- | :------- |
+| [`tag-inspector`](./modules/tag-inspector/) | Inspecciona en solo lectura metadatos y registro NDEF vía `termux-nfc` (o `--stdin`). | `termux`       | `low`    |
+| [`habit-log`](./modules/habit-log/)         | Registra seguimiento de hábitos en Google Sheet con un simple contacto NFC            | **MacroDroid** | `medium` |
 
 ## Ejecutores soportados
 
@@ -21,8 +22,8 @@ Cada módulo vive aislado con su código, su `manifest.json` y un `README.md` qu
 
 1. Clona el repositorio y entra en la carpeta del módulo que quieras probar:
    ```bash
-   git clone https://github.com/jmustiola/nfc-modules.git
-   cd nfc-modules/modules/tag-inspector
+   git clone https://github.com/jmustiola/cool-nfc-tasks.git
+   cd cool-nfc-tasks/modules/tag-inspector
    ```
 2. Sigue la sección **Cómo grabar el tag NFC** de su `README.md`.
 3. Ejecuta el módulo según el ejecutor indicado (por ejemplo, `python3 run.py` en Termux).
@@ -30,7 +31,7 @@ Cada módulo vive aislado con su código, su `manifest.json` y un `README.md` qu
 ## Estructura
 
 ```text
-nfc-modules/
+cool-nfc-tasks/
 ├── SECURITY.md                  # Política base de seguridad y niveles de riesgo
 ├── CONTRIBUTING.md              # Guía para aportar módulos y mejoras
 ├── scripts/
