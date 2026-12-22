@@ -5,11 +5,12 @@
 Cada módulo vive aislado con su código, su `manifest.json` y un `README.md` que indica qué registro NDEF grabar en el tag, cómo dispararlo y qué consideraciones de seguridad aplican.
 
 ## Módulos
-
+<!-- MODULES:START -->
 | Módulo                                      | Descripción                                                                           | Ejecutor       | Riesgo   |
 | :------------------------------------------ | :------------------------------------------------------------------------------------ | :------------- | :------- |
 | [`tag-inspector`](./modules/tag-inspector/) | Inspecciona en solo lectura metadatos y registro NDEF vía `termux-nfc` (o `--stdin`). | `termux`       | `low`    |
 | [`habit-log`](./modules/habit-log/)         | Registra seguimiento de hábitos en Google Sheet con un simple contacto NFC            | **MacroDroid** | `medium` |
+<!-- MODULES:END -->
 
 ## Ejecutores soportados
 
