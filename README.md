@@ -6,10 +6,12 @@ Cada módulo vive aislado con su código, su `manifest.json` y un `README.md` qu
 
 ## Módulos
 <!-- MODULES:START -->
-| Módulo                                      | Descripción                                                                           | Ejecutor       | Riesgo   |
-| :------------------------------------------ | :------------------------------------------------------------------------------------ | :------------- | :------- |
-| [`tag-inspector`](./modules/tag-inspector/) | Inspecciona en solo lectura metadatos y registro NDEF vía `termux-nfc` (o `--stdin`). | `termux`       | `low`    |
-| [`habit-log`](./modules/habit-log/)         | Registra seguimiento de hábitos en Google Sheet con un simple contacto NFC            | **MacroDroid** | `medium` |
+
+| Módulo | Versión | Descripción | Ejecutores | Riesgo |
+| :--- | :--- | :--- | :--- | :--- |
+| [habit-log](modules/habit-log/) | `0.1.0` | Registra en Google Sheets un hábito asociado a una etiqueta NFC. | macrodroid | `medium` |
+| [tag-inspector](modules/tag-inspector/) | `0.1.0` | Lee e inspecciona de forma segura los metadatos y el registro NDEF básico de cualquier tag NFC mediante termux-nfc. | termux | `low` |
+
 <!-- MODULES:END -->
 
 ## Ejecutores soportados
