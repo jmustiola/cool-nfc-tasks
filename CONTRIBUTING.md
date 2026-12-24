@@ -1,4 +1,4 @@
-# Cómo contribuir a `nfc-modules`
+# Cómo contribuir a `cool-nfc-tasks`
 
 Gracias por sumar ideas, mejoras o módulos. El objetivo de este repositorio es construir un catálogo comunitario y práctico de tareas disparadas por etiquetas NFC, manteniendo reglas claras pero ligeras para no frenar la experimentación y el aprendizaje.
 
@@ -7,7 +7,7 @@ Esta guía evoluciona junto con el proyecto: si ves algo confuso o innecesariame
 ## Estructura del repositorio
 
 ```text
-nfc-modules/
+cool-nfc-tasks/
 ├── SECURITY.md
 ├── CONTRIBUTING.md
 ├── scripts/
