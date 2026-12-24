@@ -1,0 +1,28 @@
+{
+  "name": "lan-healthcheck",
+  "version": "0.1.0",
+  "description": "Verifica el estado de un grupo de servicios LAN definido en un perfil local mediante una etiqueta NFC con alias.",
+  "executors": ["macrodroid", "termux-tasker"],
+  "minTagBytes": 144,
+  "recommendedTags": ["NTAG213", "NTAG215"],
+  "ndef": {
+    "tnf": 1,
+    "type": "T",
+    "example": "health:homelab"
+  },
+  "dependencies": ["android", "macrodroid", "termux", "termux-tasker", "python3"],
+  "security": {
+    "riskLevel": "medium",
+    "writesTag": false,
+    "requiresConfirmation": false,
+    "networkAccess": "lan",
+    "externalEndpoints": [],
+    "permissions": [
+      "nfc",
+      "wifi_state",
+      "storage",
+      "notifications",
+      "allow-external-apps"
+    ]
+  }
+}
