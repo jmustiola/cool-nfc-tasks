@@ -156,6 +156,28 @@ Propiedad de Termux para el modo Termux:Tasker en `~/.termux/termux.properties`:
 allow-external-apps = true
 ```
 
+## Seguridad
+
+- **Nivel de riesgo:** `medium`
+- **Datos visibles en el tag:** únicamente `health:<alias>`.
+- **Permisos y red:**
+  - Solo MacroDroid: NFC, Wi-Fi, lectura de almacenamiento compartido y notificaciones. Solo red local.
+  - Termux:Tasker: añade ejecución entre apps y `allow-external-apps = true`.
+  - Sin `root`, sin `sudo` y sin salida a internet.
+- **Validaciones:**
+  - Alias validado con `ALIAS_RE` y ruta canónica.
+  - Solo IPv4 `RFC 1918`: `10.0.0.0/8`, `172.16.0.0/12` y `192.168.0.0/16`. Bloquea IPs públicas, `127.0.0.0/8` y *link-local*, incluidos los dominios de `LOCAL_SUFFIXES` tras resolver.
+- **Reversión / desactivación:** elimina las macros en MacroDroid y los perfiles en `/storage/emulated/0/nfc-health/profiles/`. En Termux:Tasker borra los scripts, cambia `allow-external-apps` a `false` en `~/.termux/termux.properties` y recarga la configuración. Opcionalmente sobrescribe los tags.
+  ```bash
+  rm -f ~/.termux/tasker/check.py ~/.termux/tasker/lan-healthcheck
+  termux-reload-settings
+  ```
+- **Advertencias / excepciones:**
+  - `allow-external-apps = true` permite que apps autorizadas invoquen scripts en `~/.termux/tasker/`. Úsalo solo si necesitas `tcp` o ejecución paralela.
+  - El almacenamiento compartido es legible y editable por otras apps con permiso de archivos. En Termux:Tasker puedes aislar los perfiles en `~/.termux/tasker/profiles/` usando `LAN_HEALTH_PROFILES`.
+  - `;insecure` desactiva la verificación TLS únicamente para esa entrada en `check.py`.
+
+
 ## Pruebas realizadas
 
 - **CLI:** `python3 check.py example` en `modules/lan-healthcheck/`.
