@@ -10,6 +10,7 @@ Cada módulo vive aislado con su código, su `manifest.json` y un `README.md` qu
 | Módulo | Versión | Descripción | Ejecutores | Riesgo |
 | :--- | :--- | :--- | :--- | :--- |
 | [habit-log](modules/habit-log/) | `0.1.0` | Registra en Google Sheets un hábito asociado a una etiqueta NFC. | macrodroid | `medium` |
+| [lan-healthcheck](modules/lan-healthcheck/) | `0.1.0` | Verifica el estado de un grupo de servicios LAN definido en un perfil local mediante una etiqueta NFC con alias. | macrodroid, termux-tasker | `medium` |
 | [tag-inspector](modules/tag-inspector/) | `0.1.0` | Lee e inspecciona de forma segura los metadatos y el registro NDEF básico de cualquier tag NFC mediante termux-nfc. | termux | `low` |
 
 <!-- MODULES:END -->
