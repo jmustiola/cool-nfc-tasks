@@ -1,0 +1,23 @@
+[
+  {
+    "id": "wol",
+    "execute-command": "<my_webhook_scripts_path>/wol.sh",
+    "pass-arguments-to-command": [
+      {
+        "source": "payload",
+        "name": "service"
+      }
+    ],
+    "include-command-output-in-response": true,
+    "trigger-rule": {
+      "match": {
+        "type": "value",
+        "value": "mysupersecrettoken",
+        "parameter": {
+          "source": "header",
+          "name": "X-Wol-Token"
+        }
+      }
+    }
+  }
+]
