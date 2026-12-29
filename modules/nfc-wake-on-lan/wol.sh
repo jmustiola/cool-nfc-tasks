@@ -40,11 +40,10 @@ echo "Ejecutando '$WOL_CURRENT_COMMAND'..."
 sleep 1
 
 # using wakeonlan command args as default
-ARGS="-i $BROADCAST -p 9 $MAC"
 
-
-[ "$WOL_CURRENT_COMMAND" == "wol" ] && ARGS="-h $BROADCAST -p 9 $MAC"
-
-eval "$WOL_CURRENT_COMMAND" "$ARGS"
+FLAG="-i"
+[ "$WOL_CURRENT_COMMAND" == "wol" ] && FLAG="-h"
+ARGS="$FLAG $BROADCAST -p 9 $MAC"
+"$WOL_CURRENT_COMMAND" "$ARGS"
 
 echo "Magic packet enviado a ${SERVICE} (${MAC} -> ${BROADCAST}:9)"
